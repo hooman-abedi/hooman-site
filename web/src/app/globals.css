@@ -1,0 +1,21 @@
+@import "tailwindcss";
+
+/* Control-room base with Isfahan accents */
+@theme inline {
+  --color-ink: #0a0f1c;        /* page background */
+  --color-panel: #101830;      /* panel background */
+  --color-line: #22304d;       /* panel borders */
+  --color-text: #dbe3f4;       /* main text */
+  --color-muted: #8492ad;      /* labels */
+  --color-lapis: #3d6bff;      /* Isfahan lapis blue */
+  --color-turquoise: #30c2b8;  /* Isfahan turquoise: "good" status */
+  --color-saffron: #f2b33d;    /* Isfahan saffron: highlights */
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-plex-mono);
+  --font-fa: var(--font-vazirmatn);
+}
+
+body {
+  background: var(--color-ink);
+  color: var(--color-text);
+}

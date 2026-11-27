@@ -1,0 +1,26 @@
+services:
+  api:
+    build:
+      context: ./api
+      dockerfile: Dockerfile.dev
+    ports:
+      - "4000:4000"
+    volumes:
+      - ./api:/app          # your code, live
+      - /app/node_modules   # but keep the container's own packages
+
+  web:
+    build:
+      context: ./web
+      dockerfile: Dockerfile.dev
+    ports:
+      - "3000:3000"
+    environment:
+      - API_URL=http://api:4000   # inside Docker, "api" is the API container's name
+      - WATCHPACK_POLLING=true    # makes hot reload work on Windows/Mac mounts
+    volumes:
+      - ./web:/app
+      - /app/node_modules
+      - /app/.next
+    depends_on:
+      - api
