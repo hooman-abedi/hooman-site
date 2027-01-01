@@ -2,7 +2,7 @@
 
 Things you can say in an interview about how this site is built. Each point covers what you did, why you did it, and the job skill it shows. Claude adds to this file as we build.
 
-> **Last updated:** Step 2.4
+> **Last updated:** Step 2 (complete)
 
 ---
 
@@ -95,8 +95,29 @@ Things you can say in an interview about how this site is built. Each point cove
 - Why: `index.ts` stays short, and each feature's endpoints are in one place.
 - Skill: code organization.
 
+## Front end (Step 2.5 and 2.6)
+
+**"I split the page into small reusable components: a shared `Panel`, a `StatusBadge`, and one component per dashboard section."**
+- Why: each piece has one job, and every new panel reuses the same box and loading state, so the design stays consistent.
+- Skill: React component design.
+
+**"Each panel has its own Suspense boundary, so a slow API call for one panel never blocks the rest of the page."**
+- Skill: React Suspense, streaming, performance.
+
+**"One file serves every project page, using a dynamic route (`/projects/[slug]`). A made-up URL shows a proper 404 page."**
+- Why: adding a project to the database gives it a page automatically, with no new code.
+- Skill: Next.js App Router, routing.
+
+**"Project status is a TypeScript union (`live | demo | building`), and the badge styles are a `Record` of that type."**
+- Why: if I add a new status, TypeScript won't compile until I give it a style, so nothing can be forgotten.
+- Skill: TypeScript, type safety.
+
+**"The demo buttons are driven by data: they appear when the project's demo URL is filled in the database."**
+- Why: turning on a live demo after launch is a data change, not a code change.
+- Skill: data-driven UI.
+
 ---
 
 ## Coming up
 
-- 2.5 and 2.6: reusable React components, dynamic routes (`[slug]`), Suspense per panel, `notFound()`
+- Step 3: automated tests (Vitest, Supertest) and GitHub Actions CI
