@@ -1,0 +1,65 @@
+name: CI
+
+# Run on every push to main and on every pull request.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  api:
+    name: API tests
+    runs-on: ubuntu-latest
+
+    # A throwaway PostgreSQL just for this run.
+    services:
+      db:
+        image: postgres:17
+        env:
+          POSTGRES_USER: site
+          POSTGRES_PASSWORD: site
+          POSTGRES_DB: site
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U site -d site"
+          --health-interval 3s
+          --health-retries 10
+
+    env:
+      DATABASE_URL: postgres://site:site@localhost:5432/site
+
+    defaults:
+      run:
+        working-directory: api
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: api/package-lock.json
+      - run: npm ci
+      - run: npm run migrate
+      - run: npm test
+      - run: npm run build   # fails on any TypeScript error
+
+  web:
+    name: Website lint and build
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: web
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
