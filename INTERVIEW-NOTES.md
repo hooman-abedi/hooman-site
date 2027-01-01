@@ -2,7 +2,7 @@
 
 Things you can say in an interview about how this site is built. Each point covers what you did, why you did it, and the job skill it shows. Claude adds to this file as we build.
 
-> **Last updated:** Step 2 (complete)
+> **Last updated:** Step 3.3
 
 ---
 
@@ -116,8 +116,34 @@ Things you can say in an interview about how this site is built. Each point cove
 - Why: turning on a live demo after launch is a data change, not a code change.
 - Skill: data-driven UI.
 
+## Testing and CI (Step 3)
+
+**"I separated building the Express app (`app.ts`) from starting it (`index.ts`)."**
+- Why: tests can import the app and send it requests without opening a port. It's a small design change that makes the code testable.
+- Skill: designing for testability.
+
+**"My API tests are integration tests: they send real HTTP requests with Supertest to the real app and a real PostgreSQL."**
+- Why: they catch problems that unit tests with a fake database would miss, like a typo in SQL or a wrong column name.
+- What they cover: every endpoint, the 404 path, and that the list endpoint doesn't leak the long summary field.
+- Skill: automated testing, Vitest, Supertest.
+
+**"One test sends a SQL injection string in the URL and checks that it's treated as plain text."**
+- Why: it proves the parameterized queries work, and it will catch it if anyone ever changes them to string concatenation.
+- Skill: security testing.
+
+**"Every push runs GitHub Actions: a fresh PostgreSQL, migrations, tests, a TypeScript build, and a lint and build of the website."**
+- Why: broken code is caught within minutes, before it reaches the live site. Running migrations from zero each time also proves they work on an empty database.
+- Detail: `npm ci` installs exactly what `package-lock.json` lists, so CI uses the same versions I do.
+- Skill: CI/CD, GitHub Actions, DevOps.
+
+**"The site shows a live CI badge, so anyone can see whether the latest build passes."**
+- Skill: transparency, quality ownership.
+
+**"I track the work on a GitHub Project board: one issue per step, moved from Todo to Done, and each closed by a commit."**
+- Skill: Agile, planning, Git workflow.
+
 ---
 
 ## Coming up
 
-- Step 3: automated tests (Vitest, Supertest) and GitHub Actions CI
+- Step 4: a contact form built as a separate ASP.NET Core (C#) service

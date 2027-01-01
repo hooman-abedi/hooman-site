@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { ProfileStrip } from "@/components/ProfileStrip";
 import { ProjectsPanel } from "@/components/ProjectsPanel";
 import { PanelLoading } from "@/components/Panel";
+import { CiBadge } from "@/components/CiBadge";
 
 export default function Home() {
   return (
@@ -14,6 +15,10 @@ export default function Home() {
       <Suspense fallback={<PanelLoading label="projects" height="h-72" />}>
         <ProjectsPanel />
       </Suspense>
+            <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-line pt-6">
+        <CiBadge />
+        <span className="font-mono text-xs text-muted">built with Next.js, Express and PostgreSQL</span>
+      </footer>
     </main>
   );
 }
