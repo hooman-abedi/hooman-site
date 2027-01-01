@@ -1,13 +1,34 @@
 services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: site
+      POSTGRES_PASSWORD: site       # fine for your laptop; real secrets come at launch
+      POSTGRES_DB: site
+    ports:
+      - "5432:5432"                 # lets pgAdmin on your laptop connect
+    volumes:
+      - pgdata:/var/lib/postgresql/data   # keeps data when containers stop
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U site -d site"]
+      interval: 3s
+      retries: 10
+
   api:
     build:
       context: ./api
       dockerfile: Dockerfile.dev
+    command: sh -c "npm run migrate && npm run dev"
     ports:
       - "4000:4000"
+    environment:
+      - DATABASE_URL=postgres://site:site@db:5432/site
     volumes:
-      - ./api:/app          # your code, live
-      - /app/node_modules   # but keep the container's own packages
+      - ./api:/app
+      - /app/node_modules
+    depends_on:
+      db:
+        condition: service_healthy  # wait until Postgres is ready
 
   web:
     build:
@@ -16,11 +37,14 @@ services:
     ports:
       - "3000:3000"
     environment:
-      - API_URL=http://api:4000   # inside Docker, "api" is the API container's name
-      - WATCHPACK_POLLING=true    # makes hot reload work on Windows/Mac mounts
+      - API_URL=http://api:4000
+      - WATCHPACK_POLLING=true
     volumes:
       - ./web:/app
       - /app/node_modules
       - /app/.next
     depends_on:
       - api
+
+volumes:
+  pgdata:
