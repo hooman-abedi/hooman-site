@@ -1,0 +1,7 @@
+FROM mcr.microsoft.com/dotnet/sdk:11.0
+WORKDIR /app
+COPY Contact.csproj ./
+RUN dotnet restore
+COPY . .
+EXPOSE 5050
+CMD ["dotnet", "watch", "run", "--non-interactive", "--urls", "http://0.0.0.0:5050"]

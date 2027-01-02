@@ -30,6 +30,23 @@ services:
       db:
         condition: service_healthy  # wait until Postgres is ready
 
+  contact:
+    build:
+      context: ./contact
+      dockerfile: Dockerfile.dev
+    ports:
+      - "5050:5050"
+    environment:
+      - ConnectionStrings__Db=Host=db;Port=5432;Username=site;Password=site;Database=site
+      - DOTNET_USE_POLLING_FILE_WATCHER=1   # makes dotnet watch see saves from your Mac
+    volumes:
+      - ./contact:/app
+      - /app/bin
+      - /app/obj
+    depends_on:
+      db:
+        condition: service_healthy
+
   web:
     build:
       context: ./web
