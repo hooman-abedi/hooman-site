@@ -55,6 +55,7 @@ services:
       - "3000:3000"
     environment:
       - API_URL=http://api:4000
+      - CONTACT_URL=http://contact:5050
       - WATCHPACK_POLLING=true
     volumes:
       - ./web:/app
@@ -62,6 +63,7 @@ services:
       - /app/.next
     depends_on:
       - api
+      - contact
 
 volumes:
   pgdata:
